@@ -15,5 +15,20 @@ For now, mostly a collection of how-to's for the growing team and features.
   * [[FloriaTabs: CSS Customization|CSS Customization]]
 
 # Asynchronous Requests
-* **[[FloriaDialog]]**
-  * [[FloriaDialog: Basic Usage|Basic Usage]]
+* **[[FloriaAjax]]**
+  * [[FloriaAjax.ajaxUrl|ajaxUrl]]
+  * [[FloriaAjax.ajaxUrlMulti|ajaxUrlMulti]]
+  * [[FloriaAjax.ajaxUrlLongRunningJob|ajaxUrlLongRunningJob]]
+  * [[FloriaAjax.jsonSyncFetch|jsonSyncFetch]]
+
+# DOM Niceties and Misc
+* **[[FloriaDom]]**
+  * [[FloriaDom CSS|CSS]]
+  * [[FloriaDom DOM Manipulation|DOM Manipulation]]
+  * [[FloriaDom Alerts And Logs|Alerts And Logs]]
+  * [[FloriaDom Events|Events]]
+  * [[FloriaDom URL|URL]]
+  * [[FloriaDom Tables|Tables]]
+  * [[FloriaDom Storage And Cookies|Storage And Cookies]]
+  * [[FloriaDom JSON Parsing|JSON Parsing]]
+
