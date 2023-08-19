@@ -37,31 +37,60 @@ The way popups work is that you create one popup and reuse it across multiple pu
 
 - The show() function is heavily used and easy to understand.
 - The hide() method allows to programmatically close the dialog. It is not often used in practice because most of the times, users close the dialog via the close-icon top-left. But in some cases, such as form submissions, pickers and so on, the dialog is closed programmatically based on a user action.
-- The setOnHide(callbackFunc) allows you to set a handler to be called back when the dialog is closed, via any method.
+- The setOnHide(callbackFunc) allows you to set a handler to be called back when the dialog is closed, via any method. Note that because Dialog instances are often reused heavily across features, you have to call setOnHide every single time before you call show(), and when you are called, you must then unset by calling setOnHide(null). Because dialogs are often reused, you don't want to leave a onHide handler between invocations which could be over semantically completely different actual dialogs for the end user. e.g.:
 
-So you have to use setOnHide. But note one thing: you have to setOnHide every single time before you call show(), and when you are called, you must then unset (by calling setOnHide(null). Because dialogs are often reused, you don't want to leave a onHide handler between invocations which could be over completely different actual dialogs for the end user.
-
-Case in point, in /GarudaWebDynamic/WebContent/apps/aps/module-configs.js, check all the places where show() is called:
-- Clinician Schedules
-- Payor Mix
-- selectReferralPatient
-- selectSepsisPatient (i.e., Episode Monitoring)
-
-None of those logical dialogs can be open at the same time so they all use the same resource. So, if you set an onHide handler for Referral but do not cleanup afterwards, when the user invoked Clinician Schedules for instance, the handler you set for Referral will be invoked again. That is not good.
-
-So basic mockup code will be:
-```js
-   _popupDialog.setOnHideHandler(function() {
-        // do the stuff you need to do at the closing of dialog "Blah".
-        // unset the handler
-        _popupDialog.setOnHideHandler();
-   });
-   _popupDialog.show("Blah", null, 1, 0.95, function(cntId) {
-        // do the stuff you need to do at the showing of dialog "Blah".
-        // do rendering stuff
-   });
-
+```html
+<TABLE border="0" width="100%">
+  <TR><TD><A href="javascript:doThis()"><IMG src="this.gif"></A></TD>
+      <TD><A href="javascript:doThat()"><IMG src="that.gif"></A></TD>
+  </TR>
+</TABLE>
 ```
 
-For our purpose, both Referral and Sepsis need to have this implemented, and for now, do not worry about "context" and use "Referral Ticker" and "Episode Monitoring" as values to write to the UserPatientSelection table (can't remember if we decided on a name... Need to settle on one and document. I am not in love with "UserPatientSelection", so do offer some suggestions :)
+```js
+var dlg = new new FloriaDialog("SOME_ID");
+function doThis()
+ {
+   dlg.show("Title for this", null, 1, 0.95, function(cntId) {
+      document.getElementById(cntId).innerHTML = "Hello This";
+   });
+ }
+function doThat()
+ {
+   dlg.show("Title for that", null, 1, 0.95, function(cntId) {
+      document.getElementById(cntId).innerHTML = "Hello That";
+   });
+ }
+```
+
+The "this" dialog is different from the "that" dialog, and if you were to use an onHide handler, there might be a case where it's a single pirce of logic, but more likely, it should be different for this vs that.
+
+```js
+var dlg = new new FloriaDialog("SOME_ID");
+function doThis()
+ {
+   dlg.setOnHideHandler(function() {
+        console.log("Closing This");
+        // unset the handler
+        dlg.setOnHideHandler();
+   });
+   dlg.show("Title for this", null, 1, 0.95, function(cntId) {
+      document.getElementById(cntId).innerHTML = "Hello This";
+   });
+ }
+function doThat()
+ {
+   dlg.setOnHideHandler(function() {
+        console.log("Closing That");
+        // unset the handler
+        dlg.setOnHideHandler();
+   });
+   dlg.show("Title for that", null, 1, 0.95, function(cntId) {
+      document.getElementById(cntId).innerHTML = "Hello That";
+   });
+ }
+```
+
+It is never possible for these 2 dialogs to be open at the same time, so they all use the same resource. 
+
 
