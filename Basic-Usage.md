@@ -4,7 +4,7 @@ Simple stackable modal dialogThe FloriaDialog component is defined in /floria.v2
 # Create a dialog
 
 ```js
-var _popupDialog = new FloriaDialog("SOME_ID");
+var dlg= new FloriaDialog("SOME_ID");
 ```
 
 Creating a dialog is not trivial and often, dialogs are needed repeatedly, so it's generally preferred to create a variable as a page-level vs re-creating a dialog on any given event.
@@ -12,7 +12,7 @@ Creating a dialog is not trivial and often, dialogs are needed repeatedly, so it
 # Show a dialog
 
 ```js
-_popupDialog.show("This is a title", null, 1, 0.95, function(cntId) {
+dlg.show("This is a title", null, 1, 0.95, function(cntId) {
    document.getElementById(cntId).innerHTML = "This is the contents inside the dialog";
 });
 ```
@@ -33,8 +33,7 @@ The way popups work is that you create one popup and reuse it across multiple pu
 - Hide
 - etc...
 
-
-
+The main methods are:
 - The show() function is heavily used and easy to understand.
 - The hide() method allows to programmatically close the dialog. It is not often used in practice because most of the times, users close the dialog via the close-icon top-left. But in some cases, such as form submissions, pickers and so on, the dialog is closed programmatically based on a user action.
 - The setOnHide(callbackFunc) allows you to set a handler to be called back when the dialog is closed, via any method. Note that because Dialog instances are often reused heavily across features, you have to call setOnHide every single time before you call show(), and when you are called, you must then unset by calling setOnHide(null). Because dialogs are often reused, you don't want to leave a onHide handler between invocations which could be over semantically completely different actual dialogs for the end user. e.g.:
