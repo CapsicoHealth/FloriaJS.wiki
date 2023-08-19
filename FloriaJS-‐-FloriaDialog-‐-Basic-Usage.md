@@ -4,6 +4,8 @@ Simple stackable modal dialogThe FloriaDialog component is defined in /floria.v2
 # Create a dialog
 
 ```js
+import { FloriaDialog  } from "./module-dialog.js";
+
 var dlg= new FloriaDialog("SOME_ID");
 ```
 
