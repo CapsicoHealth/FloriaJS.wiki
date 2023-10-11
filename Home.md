@@ -4,7 +4,7 @@ For now, mostly a collection of how-to's for the growing team and features.
 
 # Visual "Partitioning" Widgets
 * **[[FloriaDialog]]**
-  * [[FloriaDialog: Basic Usage|Basic Usage]]
+  * [[FloriaDialog: Basic Usage|FloriaJS ‐ FloriaDialog ‐ Basic Usage]]
   * [[FloriaDialog: Closing A Dialog|Closing A Dialog]]
   * [[FloriaDialog: CSS Customization|CSS Customization]]
 * **[[FloriaTooltipDialog]]**
